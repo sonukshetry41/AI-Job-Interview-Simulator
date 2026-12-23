@@ -3,32 +3,30 @@
 Course: AI in Accounting and Business
 University of Southern Denmark
 
-## Purpose
+## Website Simulator
 
-This project helps business and accounting students practise
-their knowledge of artificial intelligence through an
-AI-powered job interview.
+https://ai-job-interview-simulator.onrender.com
 
-## Website Version
+The website uses Flask and the OpenAI API to conduct
+a two-question interview and provide final feedback.
 
-The website uses Flask and the OpenAI API to:
+Users can download their complete interview transcript.
 
-- Generate two interview questions.
-- Collect student answers.
-- Provide feedback after both answers.
-- Download a complete interview transcript.
+Website access requires a password provided separately.
 
-## Local Project Version
+## Local Project Simulator
 
-Under development.
+The local simulator is available in the project/ folder.
 
-## Technologies
+It uses Codex, AGENTS.md, SKILL.md and a knowledge base
+prepared from the 26 course resources.
 
-- Python
-- Flask
-- OpenAI API
-- HTML and CSS
-- Gunicorn
+The interview is designed to last approximately five minutes,
+with questions progressing from basic to advanced.
 
-API credentials are stored in environment variables
-and are not included in this repository.
+See project/README.md for usage instructions.
+
+## Privacy
+
+API credentials, personal interview transcripts and original
+third-party source transcripts are excluded from this repository.
