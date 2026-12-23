@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Job Interview Simulator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        h1 {
+            color: #17365d;
+            font-size: 28px;
+        }
+
+        h2 {
+            font-size: 20px;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        textarea {
+            box-sizing: border-box;
+            width: 100%;
+            min-height: 140px;
+            padding: 12px;
+            font: inherit;
+            border: 1px solid #aaa;
+            border-radius: 4px;
+            resize: vertical;
+        }
+
+        button, .button {
+            display: inline-block;
+            background: #17365d;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .question {
+            background: #eef3f8;
+            padding: 16px;
+            border-left: 4px solid #17365d;
+        }
+
+        .feedback {
+            white-space: pre-wrap;
+            line-height: 1.7;
+            background: #f6f8fa;
+            padding: 20px;
+        }
+
+        .error {
+            color: #a00000;
+        }
+
+        .previous {
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+        }
+
+        footer {
+            margin-top: 30px;
+            color: #666;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>AI Job Interview Simulator</h1>
+    <p>AI in Accounting and Business</p>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if not interview %}
+
+        <p>
+            Practise your understanding of artificial
+            intelligence in a business interview.
+        </p>
+
+        <p>
+            You will receive two questions followed by
+            feedback on your performance.
+        </p>
+
+        <form action="/start" method="POST">
+            <button type="submit">Start Interview</button>
+        </form>
+
+    {% else %}
+
+        {% for answer in interview.answers %}
+        <div class="previous">
+            <h2>Question {{ loop.index }}</h2>
+            <p>{{ interview.questions[loop.index0] }}</p>
+            <strong>Your answer:</strong>
+            <p>{{ answer }}</p>
+        </div>
+        {% endfor %}
+
+        {% if interview.feedback %}
+
+            <h2>Interview Completed</h2>
+
+            <div class="feedback">{{ interview.feedback }}</div>
+
+            <a class="button" href="/download">
+                Download Transcript
+            </a>
+
+            <form action="/start" method="POST">
+                <button type="submit">Start New Interview</button>
+            </form>
+
+        {% else %}
+
+            <h2>
+                Question {{ interview.answers|length + 1 }} of 2
+            </h2>
+
+            <p class="question">
+                {{ interview.questions[-1] }}
+            </p>
+
+            <form action="/answer" method="POST">
+                <input type="hidden" name="stage"
+                       value="{{ interview.answers|length }}">
+
+                <label for="answer">Your answer:</label>
+
+                <textarea id="answer" name="answer"
+                    placeholder="Write your answer here..."
+                    maxlength="4000" required></textarea>
+
+                <button type="submit">Submit Answer</button>
+            </form>
+
+        {% endif %}
+
+    {% endif %}
+
+    <footer>
+        AI in Accounting and Business |
+        University of Southern Denmark
+    </footer>
+
+</div>
+
+<script>
+    document.querySelectorAll("form").forEach(form => {
+        form.addEventListener("submit", () => {
+            const button = form.querySelector("button");
+            button.disabled = true;
+            button.textContent = "Please wait...";
+        });
+    });
+</script>
+
+</body>
+</html>
